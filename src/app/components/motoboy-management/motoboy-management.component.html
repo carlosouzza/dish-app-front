@@ -1,0 +1,44 @@
+<div class="motoboy-container">
+  <h2>Gerenciamento Motoboy</h2>
+
+  <div *ngIf="orders.length > 0; else empty" class="orders-list">
+    <div *ngFor="let order of orders" class="order-card">
+      <div class="order-header">
+        <h3>Pedido #{{ order.id }}</h3>
+        <span class="status-badge">{{ translateStatus(order.status) }}</span>
+      </div>
+
+      <div class="order-items">
+        <div *ngFor="let item of order.orderItems" class="order-item">
+          {{ item.quantity }}x {{ item.dish.name }}
+        </div>
+      </div>
+
+      <div class="order-footer">
+        <div class="order-total">
+          Total: R$ {{ order.totalPrice | number:'1.2-2' }}
+        </div>
+        
+        <!-- CORRIGIDO: usa apenas enums válidos no HTML -->
+        <div class="order-actions">
+          <button 
+            class="btn btn-primary" 
+            (click)="takeOrder(order.id)">
+            Pegar Pedido
+          </button>
+          <button 
+            class="btn btn-success" 
+            (click)="markAsDelivered(order.id)">
+            Entregue
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <ng-template #empty>
+    <div class="empty-state">
+      <p>Nenhum pedido disponível para entrega.</p>
+    </div>
+  </ng-template>
+</div>

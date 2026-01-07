@@ -1,0 +1,58 @@
+<h2>Tela da Cozinha</h2>
+
+<div class="kitchen-container">
+  <ng-container *ngIf="orders$ | async as orders; else noOrders">
+    <div *ngIf="orders.length > 0; else noOrders">
+      <div class="order-cards">
+        <div *ngFor="let order of orders" class="order-card">
+          <h3>Pedido #{{ (order.id + '').substring(0, 5) }}</h3>
+          <p><strong>Horário:</strong> {{ order.timestamp | date:'shortTime' }}</p>
+
+          <div class="status-tracker">
+            <div class="status-step"
+                 [ngClass]="{'completed': order.status === OrderStatus.PENDING
+                                          || order.status === OrderStatus.IN_PREPARATION
+                                          || order.status === OrderStatus.READY_FOR_DELIVERY
+                                          || order.status === OrderStatus.DELIVERED}">
+              Pendente
+            </div>
+            <div class="status-step"
+                 [ngClass]="{'completed': order.status === OrderStatus.IN_PREPARATION
+                                          || order.status === OrderStatus.READY_FOR_DELIVERY
+                                          || order.status === OrderStatus.DELIVERED}">
+              Em Preparo
+            </div>
+            <div class="status-step"
+                 [ngClass]="{'completed': order.status === OrderStatus.READY_FOR_DELIVERY
+                                          || order.status === OrderStatus.DELIVERED}">
+              Pronto para Entrega
+            </div>
+            <div class="status-step"
+                 [ngClass]="{'completed': order.status === OrderStatus.DELIVERED}">
+              Entregue
+            </div>
+          </div>
+
+          <ul>
+            <li *ngFor="let item of order.orderItems">
+              {{ item.quantity }}x {{ item.dish.name }}
+            </li>
+          </ul>
+
+          <p><strong>Status Atual:</strong> {{ translateStatus(order.status) }}</p>
+
+          <button
+            *ngIf="getNextStatus(order.status) as nextStatus"
+            (click)="updateStatus(order, nextStatus)"
+            [disabled]="updatingStatus[order.id + '']">
+            Marcar como "{{ translateStatus(nextStatus) }}"
+          </button>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-template #noOrders>
+    <p>Nenhum pedido pendente no momento.</p>
+  </ng-template>
+</div>
