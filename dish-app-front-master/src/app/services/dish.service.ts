@@ -7,7 +7,7 @@ import { Dish } from '../models';
   providedIn: 'root'
 })
 export class DishService {
-  private apiUrl = 'http://localhost:8080/api/dishes';
+  private apiUrl = 'https://comanda-digital-4c2x.onrender.com/api/dishes';
   private dishesSubject = new BehaviorSubject<Dish[]>([]);
   public dishes$ = this.dishesSubject.asObservable();
 

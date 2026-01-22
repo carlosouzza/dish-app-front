@@ -17,7 +17,7 @@ export class DishListComponent implements OnInit {
   dishes: Dish[] = [];
   filteredDishes: Dish[] = []; // New property for filtered dishes
   searchTerm: string = ''; // New property for search term
-  public backendUrl = 'http://localhost:8080';
+  public backendUrl = 'https://comanda-digital-4c2x.onrender.com';
 
   constructor(
     private dishService: DishService,

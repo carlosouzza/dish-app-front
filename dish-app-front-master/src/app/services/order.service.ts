@@ -9,7 +9,7 @@ import { CartItem } from './cart.service';
   providedIn: 'root'
 })
 export class OrderService {
-  private apiUrl = 'http://localhost:8080/api/orders'; // Corrected API URL
+  private apiUrl = 'https://comanda-digital-4c2x.onrender.com/api/orders'; // Corrected API URL
   private wsUrl = 'comanda-digital'; // Assuming WebSocket endpoint
   private socket$: WebSocketSubject<Order>;
   public orderUpdates$: Observable<Order>;
