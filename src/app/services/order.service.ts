@@ -15,7 +15,7 @@ import { CartItem } from './cart.service';
 })
 export class OrderService {
 
-  private apiUrl = 'http://localhost:8080/api/comanda-digital';
+  private apiUrl = 'https://comanda-digital-4c2x.onrender.com';
 
   constructor(private http: HttpClient) {}
 
