@@ -1,0 +1,43 @@
+<div class="delivery-container">
+  <h2>Pedidos Prontos para Entrega</h2>
+
+  <!-- Lista principal com loading -->
+  <div *ngIf="orders$ | async as orders; else loading" class="orders-list">
+    
+    <!-- Lista vazia -->
+    <div *ngIf="orders.length === 0" class="empty-state">
+      <p>Nenhum pedido pronto para entrega no momento.</p>
+    </div>
+
+    <!-- Pedidos disponíveis -->
+    <div *ngFor="let order of orders" class="order-card">
+      <div class="order-header">
+        <h3>Pedido #{{ order.id }}</h3>
+        <span class="status-badge ready">{{ translateStatus(order.status) }}</span>
+      </div>
+
+      <div class="order-items">
+        <div *ngFor="let item of order.orderItems" class="order-item">
+          <span>{{ item.quantity }}x {{ item.dish.name }}</span>
+          <span>R$ {{ (item.dish.price * item.quantity) | number:'1.2-2' }}</span>
+        </div>
+      </div>
+
+      <div class="order-footer">
+        <div class="order-total">
+          <strong>Total: R$ {{ order.totalPrice | number:'1.2-2' }}</strong>
+        </div>
+        <button 
+          class="btn-confirm" 
+          (click)="confirmDelivery(order)">
+          Confirmar Entrega
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  <ng-template #loading>
+    <div class="loading">Carregando pedidos...</div>
+  </ng-template>
+</div>
